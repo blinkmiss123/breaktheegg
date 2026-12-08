@@ -1,4 +1,3 @@
-
 [app]
 
 # Application information
@@ -37,8 +36,8 @@ android.permissions = INTERNET
 
 # Android SDK
 android.api = 33
-android.minapi = 23
-android.ndk_api = 23
+android.minapi = 24
+android.ndk_api = 24
 
 # Build tools
 android.build_tools_version = 33.0.2
