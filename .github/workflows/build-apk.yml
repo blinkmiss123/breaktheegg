@@ -1,3 +1,4 @@
+
 name: Build Android APK
 
 on:
@@ -9,27 +10,37 @@ jobs:
   build:
     runs-on: ubuntu-latest
 
-    env:
-      JAVA_HOME: /usr/lib/jvm/java-17-openjdk-amd64
-
     steps:
+      # 1. Preuzimanje projekta
       - name: Checkout repository
         uses: actions/checkout@v4
 
+      # 2. Python
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
           python-version: "3.10"
 
-      - name: Install system dependencies for Buildozer
+      # 3. Java 17
+      - name: Set up Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      # 4. Sistemske zavisnosti
+      - name: Install system dependencies
         run: |
           sudo apt-get update
           sudo apt-get install -y \
-            git zip unzip openjdk-17-jdk autoconf libtool pkg-config zlib1g-dev \
-            libncurses-dev cmake libffi-dev libssl-dev \
-            python3-pip python3-setuptools python3-virtualenv wget curl
+            git zip unzip autoconf libtool pkg-config \
+            zlib1g-dev libncurses-dev cmake \
+            libffi-dev libssl-dev \
+            python3-pip python3-setuptools \
+            python3-virtualenv wget curl
 
-      - name: Cache Buildozer & Android SDK/NDK
+      # 5. Keširanje Android alata
+      - name: Cache Buildozer and Android SDK
         uses: actions/cache@v4
         with:
           path: |
@@ -39,16 +50,52 @@ jobs:
           restore-keys: |
             buildozer-cache-${{ runner.os }}-
 
+      # 6. Instalacija Buildozer-a
       - name: Install Buildozer and Cython
         run: |
-          pip install --upgrade pip wheel cython==0.29.36 buildozer
+          python -m pip install --upgrade pip wheel
+          python -m pip install cython==0.29.36
+          python -m pip install buildozer==1.5.0
 
+      # 7. Isključivanje Android Build Tools RC verzija
+      - name: Fix Android Build Tools version selection
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import buildozer.targets.android as android
+
+          path = Path(android.__file__)
+          source = path.read_text()
+
+          old = "if not line.strip().startswith('build-tools;'):"
+
+          new = (
+              "if not line.strip().startswith('build-tools;') "
+              "or any(tag in line.strip().lower() "
+              "for tag in ('rc', 'beta', 'alpha')):"
+          )
+
+          if old not in source:
+              raise RuntimeError(
+                  "Could not locate Buildozer version selection code!"
+              )
+
+          source = source.replace(old, new, 1)
+          path.write_text(source)
+
+          print("Successfully excluded Android prerelease versions!")
+          PY
+
+      # 8. Pravljenje APK aplikacije
       - name: Build Debug APK
         run: |
-          buildozer android debug
+          buildozer -v android debug
 
+      # 9. Čuvanje APK fajla
       - name: Upload APK Artifact
         uses: actions/upload-artifact@v4
         with:
           name: breaktheegg-debug-apk
           path: bin/*.apk
+          if-no-files-found: error
+          retention-days: 14
