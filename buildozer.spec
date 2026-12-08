@@ -1,64 +1,67 @@
+
 [app]
 
-# (str) Title of your application
+# Application information
 title = Break The Egg
-
-# (str) Package name
 package.name = breaktheegg
-
-# (str) Package domain (needed for android/ios packaging)
 package.domain = org.syntaxsolutions
-
-# (str) Source code where the main.py live
-source.dir = .
-
-# (list) Source files to include (let empty to include all the files)
-source.include_exts = py,png,jpg,kv,atlas,json,ttf,mp3,wav
-
-# (list) List of inclusions using pattern matching
-source.include_patterns = assets/*,assets/*/*
-
-# (str) Application versioning (method 1)
 version = 1.0.0
 
-# (list) Application requirements
-# comma separated e.g. requirements = sqlite3,kivy
+# Source directory
+source.dir = .
+
+# Files included in APK
+source.include_exts = py,png,jpg,jpeg,kv,atlas,json,ttf,otf,mp3,wav,ogg
+
+# Assets
+source.include_patterns = assets/*,assets/*/*,assets/*/*/*
+
+# Exclude unnecessary files
+source.exclude_dirs = .git,.github,.buildozer,bin,__pycache__,venv,.venv
+
+# Python requirements
 requirements = python3,kivy,pillow
 
-# (str) Presplash of the application
-#presplash.filename = %(source.dir)s/assets/ui/bgstart.png
-
-# (str) Icon of the application
+# Application icon
 icon.filename = %(source.dir)s/assets/egg/1.png
 
-# (str) Supported orientation (one of landscape, sensorLandscape, portrait or all)
-orientation = portrait
+# Presplash
+# presplash.filename = %(source.dir)s/assets/ui/bgstart.png
 
-# (bool) Indicate if the application should be fullscreen or not
+# Screen orientation
+orientation = portrait
 fullscreen = 1
 
-# (list) Permissions
+# Android permissions
 android.permissions = INTERNET
 
-# (int) Target Android API, should be as high as possible.
+# Android SDK configuration
 android.api = 33
+android.minapi = 23
+android.ndk_api = 23
 
-# (str) Android build tools version to use
+# Android Build Tools
 android.build_tools_version = 33.0.2
 
-# (int) Minimum API your APK will support.
-android.minapi = 21
-
-# (list) The Android archs to build for, choices: armeabi-v7a, arm64-v8a, x86, x86_64
+# Android architectures
 android.archs = arm64-v8a, armeabi-v7a
 
-# (bool) allows backup android
+# Android backup
 android.allow_backup = True
+
+# Android application theme
+android.private_storage = True
+
+# Android logging
+android.logcat_filters = *:S python:D
+
+# Build configuration
+p4a.bootstrap = sdl2
 
 [buildozer]
 
-# (int) Log level (0 = error only, 1 = info, 2 = debug (with command output))
+# Buildozer logging
 log_level = 2
 
-# (int) Display warning if buildozer is run as root (0 = False, 1 = True)
+# Root warning
 warn_on_root = 1
