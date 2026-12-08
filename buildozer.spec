@@ -10,13 +10,13 @@ version = 1.0.0
 # Source directory
 source.dir = .
 
-# Files included in APK
+# Included files
 source.include_exts = py,png,jpg,jpeg,kv,atlas,json,ttf,otf,mp3,wav,ogg
 
 # Assets
 source.include_patterns = assets/*,assets/*/*,assets/*/*/*
 
-# Exclude unnecessary files
+# Excluded directories
 source.exclude_dirs = .git,.github,.buildozer,bin,__pycache__,venv,.venv
 
 # Python requirements
@@ -28,39 +28,41 @@ icon.filename = %(source.dir)s/assets/egg/1.png
 # Presplash
 # presplash.filename = %(source.dir)s/assets/ui/bgstart.png
 
-# Screen orientation
+# Screen
 orientation = portrait
 fullscreen = 1
 
-# Android permissions
+# Permissions
 android.permissions = INTERNET
 
-# Android SDK configuration
+# Android SDK
 android.api = 33
 android.minapi = 23
 android.ndk_api = 23
 
-# Android Build Tools
+# Build tools
 android.build_tools_version = 33.0.2
 
-# Android architectures
+# SDK configuration
+android.skip_update = False
+android.accept_sdk_license = True
+
+# Architectures
 android.archs = arm64-v8a, armeabi-v7a
 
-# Android backup
+# Backup
 android.allow_backup = True
 
-# Android application theme
-android.private_storage = True
+# Bootstrap
+p4a.bootstrap = sdl2
 
 # Android logging
 android.logcat_filters = *:S python:D
 
-# Build configuration
-p4a.bootstrap = sdl2
 
 [buildozer]
 
-# Buildozer logging
+# Logging
 log_level = 2
 
 # Root warning
